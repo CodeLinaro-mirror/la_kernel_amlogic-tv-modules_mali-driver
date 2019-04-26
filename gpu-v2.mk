@@ -19,12 +19,9 @@ GPU_MODS_OUT?=system/lib
 KERNEL_ARCH ?= arm
 GPU_DRV_VERSION?=r6p1
 
-$(INSTALLED_KERNEL_TARGET):mali.ko
-$(PRODUCT_OUT)/ramdisk.img:mali.ko
-$(PRODUCT_OUT)/system.img:mali.ko
-
-mali.ko: $(GPU_ARCH).ko
-	cp  $(PRODUCT_OUT)/$(GPU_MODS_OUT)/$(GPU_ARCH).ko $(PRODUCT_OUT)/$(GPU_MODS_OUT)/mali.ko
+$(PRODUCT_OUT)/obj/lib_vendor/mali.ko: $(GPU_ARCH).ko
+	cp  $(PRODUCT_OUT)/$(GPU_MODS_OUT)/mali.ko $(PRODUCT_OUT)/obj/lib_vendor/mali.ko
+	echo "$(GPU_ARCH).ko build finished"
 
 #TODO rm shell cmd
 # utgard-modules $(MESON_GPU_DIR) $(GPU_DRV_VERSION) $(KERNEL_ARCH)
@@ -44,7 +41,7 @@ define utgard-modules
 
 	@echo "GPU_MODS_OUT is $(GPU_MODS_OUT)"
 	mkdir -p $(PRODUCT_OUT)/$(GPU_MODS_OUT)
-	cp  $(PRODUCT_OUT)/obj/mali/mali.ko $(PRODUCT_OUT)/$(GPU_MODS_OUT)/utgard.ko
+	cp  $(PRODUCT_OUT)/obj/mali/mali.ko $(PRODUCT_OUT)/$(GPU_MODS_OUT)/mali.ko
 endef
 
 #$(call midgard-modules,$(MESON_GPU_DIR),$(MESON_GPU_DIR)/midgard/$(GPU_DRV_VERSION),$(KERNEL_ARCH))
@@ -61,7 +58,7 @@ define midgard-modules
 
 	mkdir -p $(PRODUCT_OUT)/$(GPU_MODS_OUT)
 	@echo "GPU_MODS_OUT is $(GPU_MODS_OUT)"
-	cp  $(PRODUCT_OUT)/obj/t83x/kernel/drivers/gpu/arm/midgard/mali_kbase.ko $(PRODUCT_OUT)/$(GPU_MODS_OUT)/midgard.ko
+	cp  $(PRODUCT_OUT)/obj/t83x/kernel/drivers/gpu/arm/midgard/mali_kbase.ko $(PRODUCT_OUT)/$(GPU_MODS_OUT)/mali.ko
 	@echo "make mali module finished current dir is $(shell pwd)"
 endef
 
@@ -79,7 +76,7 @@ define bifrost-modules
 
 	mkdir -p $(PRODUCT_OUT)/$(GPU_MODS_OUT)
 	@echo "GPU_MODS_OUT is $(GPU_MODS_OUT)"
-	cp  $(PRODUCT_OUT)/obj/bifrost/kernel/drivers/gpu/arm/midgard/mali_kbase.ko $(PRODUCT_OUT)/$(GPU_MODS_OUT)/bifrost.ko
+	cp  $(PRODUCT_OUT)/obj/bifrost/kernel/drivers/gpu/arm/midgard/mali_kbase.ko $(PRODUCT_OUT)/$(GPU_MODS_OUT)/mali.ko
 	@echo "make mali module finished current dir is $(shell pwd)"
 endef
 
